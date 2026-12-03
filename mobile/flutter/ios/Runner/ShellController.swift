@@ -110,7 +110,9 @@ final class ShellController: UITabBarController, UITabBarControllerDelegate {
   /// In a resizable iPad window this clears the window's own controls, which
   /// the plain safe area doesn't.
   private var topInset: CGFloat {
+    #if compiler(>=6.2)
     if #available(iOS 26.0, *) { return view.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top }
+    #endif
     return view.safeAreaInsets.top
   }
 
