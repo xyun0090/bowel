@@ -9,7 +9,7 @@ import NetworkExtension
 /// reads when it starts. Status changes of the VPN are passed on to Go, which
 /// attaches to the core's controller once the tunnel is up.
 final class CoreHost: NSObject, BridgeSinkProtocol {
-  static let groupID = "group.com.oboo.bowel"
+  static let groupID = "group.com.xyun0090.bowel"
   static let tunnelID = "com.oboo.bowel.tunnel"
 
   private let channel: FlutterMethodChannel
