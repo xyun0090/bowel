@@ -153,7 +153,7 @@ jobs:
   macos:
     needs: check
     # Compiling the Icon Composer app icon needs Xcode 26 or later.
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
 
@@ -354,7 +354,7 @@ jobs:
   ios:
     if: github.event_name != 'push'
     needs: check
-    runs-on: macos-15
+    runs-on: macos-15-intel
     env:
       VERSION: ${{ needs.check.outputs.version }}
     steps:
