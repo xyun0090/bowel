@@ -4,7 +4,7 @@ import NetworkExtension
 import Tunnel
 import os
 
-let groupID = "group.com.oboo.bowel"
+let groupID = "group.com.xyun0090.bowel"
 
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var sampler: DispatchSourceTimer?
