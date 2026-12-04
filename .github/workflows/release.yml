@@ -391,6 +391,13 @@ jobs:
         working-directory: mobile/flutter
         run: |
           flutter build ios --release --no-codesign --build-name="$VERSION" --build-number="$GITHUB_RUN_NUMBER"
+          # --no-codesign leaves no entitlements in the bundle, so a
+          # re-signer (AltStore/Sideloadly) cannot see the App Group id to
+          # provision it. Ad-hoc sign with the entitlements files so the
+          # entitlements travel in the package; the re-signer still replaces
+          # this signature with the user's own.
+          codesign --force --sign - --entitlements ios/PacketTunnel/PacketTunnel.entitlements --timestamp=none build/ios/iphoneos/Runner.app/PlugIns/PacketTunnel.appex
+          codesign --force --sign - --entitlements ios/Runner/Runner.entitlements --timestamp=none build/ios/iphoneos/Runner.app
           mkdir Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qry "bowel-$VERSION-ios-unsigned.ipa" Payload
